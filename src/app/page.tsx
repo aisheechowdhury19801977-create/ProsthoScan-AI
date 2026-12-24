@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import ScanLibrary from "./components/ScanLibrary";
 import MeasurementComparison from "./components/MeasurementComparison";
 import ProductCatalogue from "./components/ProductCatalogue";
+import LandingPage from "./components/LandingPage";
 import { supabase } from "@/lib/supabase";
 
 type Patient = {
@@ -1042,85 +1043,18 @@ export default function Home() {
     );
   }
 
-  // Login screen.
+  // Public landing page; signed-in users continue to the existing clinic dashboard.
   if (!userId) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f5f7fb] p-5">
-        <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-          <div className="mb-7 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400 text-2xl font-bold text-[#14233f]">
-              P
-            </div>
-
-            <div>
-              <h1 className="text-xl font-bold text-[#14233f]">
-                ProsthoScan AI
-              </h1>
-              <p className="text-xs tracking-wide text-slate-500">
-                CLINIC WORKSPACE
-              </p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-bold text-slate-900">
-            Welcome back
-          </h2>
-
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            Sign in with the email and password registered in Supabase
-            Authentication.
-          </p>
-
-          <form onSubmit={handleLogin} className="mt-7 space-y-4">
-            <label className="block text-sm font-medium text-slate-700">
-              Email address
-              <input
-                type="email"
-                autoComplete="email"
-                required
-                value={loginEmail}
-                onChange={(event) => setLoginEmail(event.target.value)}
-                placeholder="clinic@example.com"
-                className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-cyan-500"
-              />
-            </label>
-
-            <label className="block text-sm font-medium text-slate-700">
-              Password
-              <input
-                type="password"
-                autoComplete="current-password"
-                required
-                value={loginPassword}
-                onChange={(event) => setLoginPassword(event.target.value)}
-                placeholder="Enter your password"
-                className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-cyan-500"
-              />
-            </label>
-
-            {authMessage && (
-              <p
-                role="alert"
-                className="whitespace-pre-wrap rounded-xl bg-red-50 p-3 text-sm text-red-700"
-              >
-                {authMessage}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={isSigningIn}
-              className="w-full rounded-xl bg-[#14233f] px-5 py-3 font-semibold text-white transition hover:bg-[#203b66] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isSigningIn ? "Signing in..." : "Sign in"}
-            </button>
-          </form>
-
-          <p className="mt-6 text-center text-xs leading-5 text-slate-400">
-            Prototype environment. Use fictional patient data only.
-          </p>
-        </section>
-      </main>
+      <LandingPage
+        onLogin={handleLogin}
+        loginEmail={loginEmail}
+        setLoginEmail={setLoginEmail}
+        loginPassword={loginPassword}
+        setLoginPassword={setLoginPassword}
+        authMessage={authMessage}
+        isSigningIn={isSigningIn}
+      />
     );
   }
 
