@@ -1,26 +1,24 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+:root{--background:#eeeae1;--foreground:#172c2e;--clinic-ink:#172c2e;--clinic-teal:#173f45;--clinic-paper:#f5f2eb;--clinic-card:#f7f5ef;--clinic-peach:#d7a18d;--clinic-muted:#647477}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--font-sans:var(--font-geist-sans);--font-mono:var(--font-geist-mono)}
+html{scroll-behavior:smooth}
+body{background:var(--background);color:var(--foreground);font-family:Arial,Helvetica,sans-serif}
+/* Dashboard visual theme only; app functionality and workflows are unchanged. */
+.clinic-dashboard{background:#eeeae1!important;color:#172c2e!important}
+.clinic-dashboard aside{background:#143b40!important;color:#f5f2eb!important}
+.clinic-dashboard aside .bg-cyan-400{background:#d7a18d!important;color:#17383c!important}
+.clinic-dashboard aside nav button[class*="bg-cyan-400"]{background:#dce7e3!important;color:#173f45!important}
+.clinic-dashboard aside nav button:not([class*="bg-cyan-400"]):hover{background:rgba(255,255,255,.09)!important}
+.clinic-dashboard>div>main>header{background:#f5f2eb!important;border-color:rgba(23,44,46,.13)!important;color:#172c2e!important}
+.clinic-dashboard>div>main>header h2,.clinic-dashboard h3,.clinic-dashboard h4{color:#172c2e!important}
+.clinic-dashboard section,.clinic-dashboard article,.clinic-dashboard [class*="rounded-2xl"][class*="bg-white"],.clinic-dashboard [class*="rounded-xl"][class*="bg-white"]{background-color:#f7f5ef;border-color:rgba(23,63,69,.14)!important}
+.clinic-dashboard button[class*="bg-[#14233f]"],.clinic-dashboard button[class*="bg-[#14233f]"]:hover,.clinic-dashboard button[class*="bg-[#203b66]"]{background:#173f45!important;color:#f5f2eb!important}
+.clinic-dashboard button[class*="bg-cyan-400"]{background:#dce7e3!important;color:#173f45!important}
+.clinic-dashboard input,.clinic-dashboard select,.clinic-dashboard textarea{background-color:#fbfaf6;border-color:rgba(23,63,69,.2)!important;color:#172c2e}
+.clinic-dashboard input:focus,.clinic-dashboard select:focus,.clinic-dashboard textarea:focus{outline:2px solid rgba(40,118,123,.28);border-color:#28767b!important}
+.clinic-dashboard .text-slate-900,.clinic-dashboard .text-slate-800{color:#172c2e!important}
+.clinic-dashboard .text-slate-600,.clinic-dashboard .text-slate-500{color:#647477!important}
+.clinic-dashboard .border-slate-200{border-color:rgba(23,63,69,.14)!important}
+.clinic-dashboard .bg-amber-50{background:#f4e4da!important}
+.clinic-dashboard .text-amber-700,.clinic-dashboard .text-amber-800{color:#8a5544!important}
+@media(max-width:767px){.clinic-dashboard aside{display:none}.clinic-dashboard>div>main>header{position:sticky;top:0;z-index:30}}
