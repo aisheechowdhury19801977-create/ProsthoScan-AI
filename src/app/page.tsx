@@ -1059,7 +1059,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] text-slate-800">
+    <div className="clinic-dashboard min-h-screen bg-[#eeeae1] text-[#172c2e]">
       <div className="flex min-h-screen">
         {/* SIDEBAR */}
         <aside className="hidden w-64 shrink-0 flex-col bg-[#14233f] text-white md:flex">
