@@ -93,7 +93,7 @@ export default function Home() {
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
   const [isSigningIn, setIsSigningIn] = useState(false);
-  const [loginEmail, setLoginEmail] = useState("");
+  const [loginEmail, setLoginEmail] = useState("test_patient@gmail.com");
   const [loginPassword, setLoginPassword] = useState("");
   const [authMessage, setAuthMessage] = useState("");
 
